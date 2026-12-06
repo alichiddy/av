@@ -1,0 +1,60 @@
+name: AV build
+
+on:
+  push:
+    branches:
+      - av
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+concurrency:
+  group: av-build
+  cancel-in-progress: false
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    timeout-minutes: 60
+
+    steps:
+    - name: Checkout code
+      uses: actions/checkout@v7
+      with:
+        submodules: 'recursive'
+        fetch-depth: '0'
+        persist-credentials: false
+
+    - name: Setup Android SDK
+      uses: android-actions/setup-android@v4
+      with:
+        log-accepted-android-sdk-licenses: false
+        cmdline-tools-version: '14742923'
+        packages: 'platforms;android-37.1 build-tools;37.0.0 platform-tools'
+
+    - name: Setup Java
+      uses: actions/setup-java@v6
+      with:
+        distribution: 'temurin'
+        java-version: '21'
+
+    - name: Restore cached libhevtun
+      id: hevcache
+      uses: actions/cache/restore@v6
+      with:
+        path: ${{ github.workspace }}/libs
+        key: libhevtun-${{ runner.os }}-ndk30.0.16248370-${{ hashFiles('.git/modules/hev-socks5-tunnel/HEAD') }}-${{ hashFiles('compile-hevtun.sh') }}
+
+    - name: Build, verify and release (all logic is in av/ci/run.sh)
+      env:
+        GH_TOKEN: ${{ github.token }}
+        AV_RUN: ${{ github.run_number }}
+      run: bash av/ci/run.sh
+
+    - name: Save libhevtun cache
+      if: ${{ !cancelled() && steps.hevcache.outputs.cache-hit != 'true' && hashFiles('libs/**') != '' }}
+      uses: actions/cache/save@v6
+      with:
+        path: ${{ github.workspace }}/libs
+        key: libhevtun-${{ runner.os }}-ndk30.0.16248370-${{ hashFiles('.git/modules/hev-socks5-tunnel/HEAD') }}-${{ hashFiles('compile-hevtun.sh') }}
