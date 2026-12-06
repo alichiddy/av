@@ -1,0 +1,9 @@
+AndroidLibXrayLite tag: v26.12.2
+total 60620
+drwxr-xr-x 6 runner runner     4096 Dec  6 17:32 .
+drwxr-xr-x 4 runner runner     4096 Dec  6 17:32 ..
+drwxr-xr-x 2 runner runner     4096 Dec  6 17:32 arm64-v8a
+drwxr-xr-x 2 runner runner     4096 Dec  6 17:32 armeabi-v7a
+-rw-r--r-- 1 runner runner 62046820 Dec  6 17:32 libv2ray.aar
+drwxr-xr-x 2 runner runner     4096 Dec  6 17:32 x86
+drwxr-xr-x 2 runner runner     4096 Dec  6 17:32 x86_64

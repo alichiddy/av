@@ -1,0 +1,9 @@
+run: B1
+result: success
+failed_step: none
+steps_done: key ndk hevtun aar build verify release
+run_url: https://github.com/alichiddy/av/actions/runs/47679587192
+branch: av
+commit: 2f49255257f594a95b9c2cb55d1e0ac627d4f9c0
+time_utc: 2026-12-06T17:37:22Z
+apk_url: https://github.com/alichiddy/av/releases/download/B1/AV-B1.apk

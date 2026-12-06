@@ -1,0 +1,4 @@
+https://github.com/alichiddy/av/releases/tag/B1
+try 1 http=200 bytes=34529105
+sha256 built=1afbb8fdaebfadcbacb310d01e64cf2150e696a4c1651c35e96a804fc7c3ef54 downloaded=1afbb8fdaebfadcbacb310d01e64cf2150e696a4c1651c35e96a804fc7c3ef54
+LINK OK https://github.com/alichiddy/av/releases/download/B1/AV-B1.apk
