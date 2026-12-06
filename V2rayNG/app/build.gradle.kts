@@ -14,10 +14,10 @@ android {
     }
 
     defaultConfig {
-        applicationId = "com.v2ray.ang"
+        applicationId = "a.v"
         minSdk = 24
         targetSdk = 37
-        versionCode = 765
+        versionCode = 765 + ((properties["AV_BUILD"] as? String)?.toIntOrNull() ?: 0)
         versionName = "2.4.5"
 
         val abiFilterList = (properties["ABI_FILTERS"] as? String)?.split(';')
